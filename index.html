@@ -12326,7 +12326,7 @@ body:not(.wp-admin) .section--ink,.section--ink{background:#17122E !important}
 /* Hero copy, Rob's 30 Nov wording. The headline is a two-sentence
    statement now, so it needs a touch less size than the old one, and the
    quote line carries three sentences rather than one. */
-.hero--split .h1--xl{font-size:clamp(2.1rem,3.9vw,3.1rem);text-wrap:balance}
+body:not(.wp-admin) .hero--split .h1--xl,.hero--split .h1--xl{font-size:clamp(2.1rem,3.8vw,3.4rem) !important;text-wrap:balance}
 .hero--split .hero__hook--quote{max-width:47ch;font-size:clamp(1rem,1.3vw,1.12rem);font-weight:600;line-height:1.5;margin-top:1.2rem}
 .hero--split .kicker{max-width:60ch;text-align:left}
 
@@ -12403,6 +12403,19 @@ body:not(.wp-admin) #markets .mkt h3{font-size:1.05rem !important;line-height:1.
   .hshot{border-width:7px}
 }
 
+
+/* ---- Hero: headline a step down so the photo column can take the width --
+   .hero__grid2 carries grid-template-columns ... !important in pulse.css,
+   so these have to match that weight. */
+@media(min-width:981px){
+  .hero--split .hero__grid2{grid-template-columns:.985fr 1.015fr !important;gap:clamp(1.6rem,3.2vw,2.8rem) !important}
+  /* the travel tile paints above the funeral tile so its caption stays clear */
+  .hshot--c{z-index:7}
+}
+@media(min-width:981px){
+  /* keeps the stars, rating and award on one line in the narrower copy column */
+  .hero--split .prooflist{gap:.55rem 1rem}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
