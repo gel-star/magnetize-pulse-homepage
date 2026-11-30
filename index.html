@@ -12383,6 +12383,26 @@ body:not(.wp-admin) #markets .mkt h3{font-size:1.05rem !important;line-height:1.
   .tl__blind .tl__tag{position:static;transform:none;display:table;margin:.5rem auto 0 !important}
 }
 
+/* ---- Hero collage, scaled up --------------------------------------------
+   The collage cannot grow sideways: its right edge already lands on the
+   viewport edge via calc(600px - 50vw), and the copy column cannot give any
+   width back without re-wrapping the headline. So the tiles grow 15% inside
+   the same box. Horizontal positions scale by 0.9526 to keep the right edge
+   pinned, and padding-bottom scales with the tiles (88% -> 101.2%) so the
+   vertical overlaps stay exactly as they were. That is what keeps each
+   caption clear of the tile stacked on top of it. */
+@media(min-width:981px){
+  .hcollage{padding-bottom:101.2%}
+  .hshot--a{left:0;width:48.3%}
+  .hshot--b{left:38.1%;width:43.7%}
+  .hshot--c{left:72.4%;width:27.6%}
+  /* d drops 3% so it clears the caption on a, and e now paints above d so
+     the funeral caption is not cut by the pharmacy tile */
+  .hshot--d{left:7.6%;top:55%;width:43.7%}
+  .hshot--e{left:41.9%;width:39.1%;z-index:6}
+  .hshot{border-width:7px}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12597,28 +12617,7 @@ body:not(.wp-admin) #markets .mkt h3{font-size:1.05rem !important;line-height:1.
                           </div>
           </div>
         </div>
-              <div class="nav__i">
-          <a class="nav__t" href="#" aria-haspopup="true" aria-expanded="false">
-            Results            <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <div class="mega mega--sm">
-            <div class="mega__in">
-              <div class="mega__cols" style="--mega-grid: 1fr;">
-                                  <div class="mega__col">
-                                          <span class="mega__grp">Proof</span>
-                                                                                      <a class="mega__l" href="https://magnetize.uk/case-studies/">
-                          Case studies                                                  </a>
-                                              <a class="mega__l" href="https://magnetize.uk/our-results/our-results-awards/">
-                          Awards                                                  </a>
-                                              <a class="mega__l" href="https://magnetize.uk/?page_id=3197">
-                          Client Reviews                                                  </a>
-                                                            </div>
-                
-                              </div>
-
-                          </div>
-          </div>
-        </div>
+              
               <div class="nav__i">
           <a class="nav__t" href="#" aria-haspopup="true" aria-expanded="false">
             Our Pursuit            <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -12848,37 +12847,7 @@ body:not(.wp-admin) #markets .mkt h3{font-size:1.05rem !important;line-height:1.
                   </div>
       </div>
           <!-- Level 1 Accordion Item -->
-      <div class="mobnav__item mobnav__item--has-children">
-        <button type="button" class="mobnav__toggle" aria-expanded="false" aria-controls="mobnav-panel-2" id="mobnav-btn-2">
-          <span class="mobnav__toggle-label">Results</span>
-          <svg class="mobnav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-
-        <div class="mobnav__panel" id="mobnav-panel-2" hidden>
-          
-                          <!-- Level 2 Nested Sub-Accordion -->
-                <div class="mobnav__subgroup mobnav__subgroup--accordion">
-                  <button type="button" class="mobnav__subtoggle" aria-expanded="false" aria-controls="mobnav-sub-2-0" id="mobnav-subbtn-2-0">
-                    <span class="mobnav__subtoggle-title">Proof</span>
-                    <svg class="mobnav__subchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                  </button>
-
-                  <div class="mobnav__subpanel" id="mobnav-sub-2-0" hidden>
-                                          <a class="mobnav__nested-link" href="https://magnetize.uk/case-studies/">
-                        <span>Case studies</span>
-                                              </a>
-                                          <a class="mobnav__nested-link" href="https://magnetize.uk/our-results/our-results-awards/">
-                        <span>Awards</span>
-                                              </a>
-                                          <a class="mobnav__nested-link" href="https://magnetize.uk/?page_id=3197">
-                        <span>Client Reviews</span>
-                                              </a>
-                                      </div>
-                </div>
-          
-          
-                  </div>
-      </div>
+      
           <!-- Level 1 Accordion Item -->
       <div class="mobnav__item mobnav__item--has-children">
         <button type="button" class="mobnav__toggle" aria-expanded="false" aria-controls="mobnav-panel-3" id="mobnav-btn-3">
@@ -13794,6 +13763,7 @@ body:not(.wp-admin) #markets .mkt h3{font-size:1.05rem !important;line-height:1.
     </div>
     
         <div class="ctarow reveal">
+      <a href="https://magnetize.uk/?page_id=3197" class="btn btn--ghost btn--sm">All client reviews <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       <a href="https://www.reviews.io/company-reviews/store/magnetize" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">
         Read more reviews on reviews.io <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
